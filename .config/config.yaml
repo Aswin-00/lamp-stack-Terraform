@@ -1,0 +1,26 @@
+profile: tf-personal
+region: ap-south-1
+env: dev
+
+ssh_key_path: ssh_key/db-web.pub
+
+instances:
+  web:
+    ami: ami-0ced6a024bb18ff2e
+    instance_type: t3.micro    
+  db:
+    ami: ami-0ced6a024bb18ff2e
+    instance_type: m7i-flex.large
+    db_name: appdb
+    db_user: appuser
+    db_password: AppUserPass123!
+
+vpc:
+  cidr: 10.0.0.0/16
+  private_subnets:
+    - 10.0.1.0/24
+    - 10.0.2.0/24
+
+  public_subnets:
+    - 10.0.101.0/24
+    - 10.0.102.0/24
